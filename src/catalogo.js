@@ -45,7 +45,12 @@ const L = [
   [C.cig, 'Rothmans Global', 15], [C.cig, 'Rothmans', 16], [C.cig, 'Dunhill', 25]
 ];
 
-const PRODUCTS = L.map(p => [p[0], p[1], Math.round(p[2] * 100), '', p[3] || '']);
+// Cervejas vendidas em latão (473 ml): aparece "Latão 473 ml" embaixo do nome.
+// Não mexe no nome do produto pra não perder a foto (que casa pelo nome).
+const LATAO = ['Brahma', 'Itaipava', 'Império', 'Antarctica', 'Amstel'];
+const descricao = nome => LATAO.includes(nome) ? 'Latão 473 ml' : '';
+
+const PRODUCTS = L.map(p => [p[0], p[1], Math.round(p[2] * 100), descricao(p[1]), p[3] || '']);
 
 const BRANDS = [['Brahma', '#c8281e'], ['Itaipava', '#d6a100'], ['Império', '#8a1c1c'], ['Antarctica', '#1f5fae'],
   ['Corona', '#0e2147'], ['Stella Artois', '#b3121b'], ['Amstel', '#a30f2d'], ['Lokal', '#2a7a4b'],
@@ -63,4 +68,4 @@ async function load(pool) {
   }
   await loadBrands(pool);
 }
-module.exports = { PRODUCTS, BRANDS, load, loadBrands };
+module.exports = { LATAO, descricao, PRODUCTS, BRANDS, load, loadBrands };

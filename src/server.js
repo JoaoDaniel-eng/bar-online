@@ -163,7 +163,7 @@ app.get('/api/products', cached('products', 60e3, async () => {
       FLOOR(i.quantity)::int AS stock
     FROM products p LEFT JOIN inventory_items i ON i.product_id=p.id AND i.active AND i.unit='un' WHERE p.active ORDER BY p.sort,p.id`);
   const imgs = scan('produtos');
-  return rows.map(r => ({ ...r, image_url: r.image_url || imgs[slug(r.name)] || PRODUCT_IMAGE_URLS[slug(r.name)] || '' }));
+  return rows.map(r => ({ ...r, description: r.description || require('./catalogo').descricao(r.name), image_url: r.image_url || imgs[slug(r.name)] || PRODUCT_IMAGE_URLS[slug(r.name)] || '' }));
 }));
 
 app.post('/api/orders', wrap(async (req, res) => {
