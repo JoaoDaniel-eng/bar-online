@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node src/server.js",
     "catalogo": "node src/seed-catalogo.js",
-    "fotos": "node src/fotos.js"
+    "fotos": "node src/fotos.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20"

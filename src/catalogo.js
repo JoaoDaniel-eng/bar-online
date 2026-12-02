@@ -44,9 +44,6 @@ const L = [
   [C.cig, 'Lucky Strike', 17], [C.cig, 'Lucky Strike Double Ice', 23],
   [C.cig, 'Rothmans Global', 15], [C.cig, 'Rothmans', 16], [C.cig, 'Dunhill', 25]
 ];
-
-// Cervejas vendidas em latão (473 ml): aparece "Latão 473 ml" embaixo do nome.
-// Não mexe no nome do produto pra não perder a foto (que casa pelo nome).
 const LATAO = ['Brahma', 'Itaipava', 'Império', 'Antarctica', 'Amstel'];
 const descricao = nome => LATAO.includes(nome) ? 'Latão 473 ml' : '';
 

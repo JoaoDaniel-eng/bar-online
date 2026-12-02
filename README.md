@@ -1,74 +1,56 @@
 # Bar On-line do Cruzeiro
 
-Esse é o meu primeiro projeto de verdade: um site de delivery de bebidas pro bar do Cruzeiro, aqui em Teresópolis. O cliente abre no celular, escolhe o que quer, monta o pedido e manda. Do outro lado tem um painel pra gente acompanhar o que entrou.
+Aplicação de delivery do Bar On-line do Cruzeiro, em Teresópolis. A loja permite consultar o cardápio e enviar pedidos; o painel reúne as ferramentas usadas na operação do bar.
 
-Fui aprendendo no caminho e usei IA pra me ajudar em algumas partes (principalmente layout, alguns trechos do servidor e o backup).
+## Como rodar
 
-Feito com Node.js, Express e PostgreSQL (banco no Neon, site no Render). Também dá pra instalar como app no celular (PWA).
+Você precisa do Node.js 20 ou mais recente e de um banco PostgreSQL. Copie `.env.example` para `.env` e preencha os dados do banco e as credenciais. Depois, instale as dependências e inicie o servidor:
 
-## O que já faz
-
-Na loja:
-- catálogo com categorias, busca e fotos dos produtos
-- carrinho, cupom de desconto e taxa de entrega por bairro
-- cadastro/login do cliente por WhatsApp e senha, com histórico de pedidos e favoritos
-- aviso de maior de 18 anos logo na entrada
-- botão pra instalar como app
-
-No painel (`/admin`):
-- ver pedidos e mudar o status
-- cadastrar produtos, marcas, clientes e cupons
-- estoque com histórico de entrada e saída
-- caixa (abrir, movimentar, fechar)
-- horário de funcionamento e botão de pausar pedidos
-- vendas por período, exportar pedidos e backup
-
-## Rodando na sua máquina
-
-Precisa de Node 20+ e de um banco Postgres (eu uso o do Neon, que é de graça).
-
-1. Copie o `.env.example` pra `.env` (o nome tem que ser `.env` mesmo, sem `.txt`)
-2. Preencha as variáveis:
-
-```env
-DATABASE_URL=postgresql://usuario:senha@host/neondb?sslmode=require
-ADMIN_PASSWORD=uma-senha-forte
-SESSION_SECRET=um-texto-grande-e-aleatorio
-WHATSAPP_NUMBER=5524999999999
-STORE_NAME=Bar On-line do Cruzeiro
+```sh
+cp .env.example .env
+npm install
+npm start
 ```
 
-3. `npm install`
-4. `npm start`
+A loja abre em `http://localhost:3000` e o painel em `http://localhost:3000/admin`. Na primeira inicialização, o servidor cria as tabelas necessárias e inclui o catálogo inicial se o banco ainda não tiver produtos.
 
-Loja em `http://localhost:3000` e painel em `http://localhost:3000/admin`. Na primeira vez ele cria as tabelas sozinho e já cadastra os produtos iniciais.
+## Configuração
 
-## Publicar no Render
+- `DATABASE_URL`: endereço de conexão PostgreSQL.
+- `ADMIN_PASSWORD`: senha usada para entrar no painel.
+- `SESSION_SECRET`: segredo aleatório usado para assinar sessões. Defina um valor próprio, diferente da senha do painel.
+- `WHATSAPP_NUMBER`: número do bar com DDI e DDD, só com algarismos.
+- `STORE_NAME`: nome exibido pela loja.
 
-Cria um Web Service ligado ao repositório, build `npm install` e start `npm start`. Coloca as mesmas variáveis do `.env` lá nas configurações. Tem que ser HTTPS pro PWA funcionar.
+Não envie o `.env` ao GitHub. Em produção, configure essas variáveis no serviço de hospedagem e use HTTPS para que a instalação como PWA funcione corretamente.
 
-## Fotos
+## Organização
 
-Dá pra mandar a foto pelo painel (fica salva no banco) ou jogar o arquivo em `public/produtos/` ou `public/brands/`. O nome do arquivo tem que ser minúsculo, sem acento e com hífen, tipo `heineken-long-neck.jpg`.
+- `src/server.js`: servidor Express, API e inicialização do banco.
+- `src/`: módulos de catálogo, clientes, cupons, estoque, caixa, funcionamento e backup.
+- `public/`: páginas, estilos, scripts e recursos da loja e do painel.
+- `render.yaml`: configuração de implantação no Render.
 
-Rodando `npm run fotos` ele mostra quantos produtos já têm foto e gera um `LISTA-DE-FOTOS.txt` com os nomes que faltam.
+Os estilos e scripts da loja ficam em `public/css/` e `public/js/`; as páginas HTML concentram a estrutura de cada tela.
 
-Por enquanto só 20 dos 94 produtos têm foto. As que tenho são do catálogo da PMG Atacadista e carregam direto do site deles, então se saírem do ar a imagem some. Os logos das marcas ainda não coloquei.
+## Catálogo e fotos
 
-## Mudar o catálogo
+O catálogo inicial está em `src/catalogo.js`. Para substituir os produtos e marcas do banco por esse catálogo, rode:
 
-Produtos e preços iniciais ficam em `src/catalogo.js`. Pra aplicar num banco que já existe: `npm run catalogo`.
+```sh
+npm run catalogo
+```
 
-Cuidado: isso **apaga e recria** produtos e marcas. Faz backup antes se já tiver dado de verdade.
+Esse comando apaga e recria os produtos e as marcas cadastrados. Faça um backup antes de usá-lo em um banco com dados reais.
 
-## Coisas pra lembrar
+As fotos enviadas pelo painel ficam no banco. Também é possível incluir arquivos em `public/produtos/` e `public/brands/`, usando nomes minúsculos, sem acentos e com hífens, como `heineken-long-neck.jpg`. Rode `npm run fotos` para gerar uma lista dos produtos e marcas sem imagem.
 
-- nunca subir o `.env` pro GitHub
-- o backup tem dados de cliente, não deixar público
-- troca a senha do admin antes de usar de verdade
+## Implantação no Render
 
-## Falta fazer
+Crie um Web Service conectado ao repositório. Use `npm install` como comando de build e `npm start` para iniciar. Cadastre no painel do Render as mesmas variáveis descritas acima. `SESSION_SECRET` pode ser gerado pelo próprio Render.
 
-- fotos dos outros produtos e os logos
-- testar melhor no iPhone
-- avaliar a nova direção visual V2 e conferir a experiência em dispositivos móveis
+## Testes
+
+```sh
+npm test
+```
