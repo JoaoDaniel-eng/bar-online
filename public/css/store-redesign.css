@@ -1,5 +1,4 @@
-/* Bar On-line do Cruzeiro — loja redesenhada
-   Camada exclusivamente visual; mantém IDs e contratos funcionais de index.html. */
+
 :root {
   --bg: #f7f1e3;
   --panel: #fffdf7;
@@ -93,7 +92,7 @@ button,input,select,textarea { font-family: Barlow, Arial, sans-serif; }
 button { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 
-/* Topo: identidade preservada, ações em ordem de uso. */
+
 .nav {
   height: var(--navh);
   gap: 12px;
@@ -116,7 +115,7 @@ html[data-theme="light"] .brand span { color: #204b9e; }
 .mypedido:hover { transform: translateY(-1px); box-shadow: 0 11px 26px rgba(32,89,216,.29); }
 .mypedido .cnt { color: #211500; background: var(--amber); }
 
-/* Hero editorial com imagem real já fornecida pelo bar. */
+
 .hero {
   overflow: hidden;
   background:
@@ -155,7 +154,7 @@ html[data-theme="light"] .brand span { color: #204b9e; }
 #sb:not([hidden]) { display:block; }
 #sb:not(.closed) { background: rgba(20,112,76,.08); }
 
-/* Busca e navegação do catálogo. */
+
 .sw { max-width: 1320px; padding: 22px 20px 0; }
 .sbtn { min-height: 56px; border-radius: 14px; background: var(--panel); border-color: var(--line); color: var(--muted); box-shadow: 0 7px 22px rgba(11,16,34,.045); transition: border-color .18s ease, box-shadow .18s ease; }
 .sbtn:hover { border-color: rgba(45,107,255,.55); box-shadow: 0 8px 24px rgba(45,107,255,.08); }
@@ -195,7 +194,7 @@ html[data-theme="dark"] .fav { background:rgba(17,26,49,.9); }
 #foot { max-width:1320px; padding:0 20px 34px; margin-top:30px; border-top:1px solid var(--line); padding-top:24px; text-align:left; }
 .admin-access { border-radius:12px; }
 
-/* Search, account drawer, checkout sheet and age gate use the same visual language. */
+
 .search { background:var(--bg); }
 .shead { max-width:960px; }
 .shead h2 { font-family:Barlow,Arial,sans-serif; font-style:normal; font-size:22px; }
@@ -314,7 +313,7 @@ html[data-theme="dark"] .fav { background:rgba(17,26,49,.9); }
 }
 
 
-/* V2 visual: mudança estrutural da experiência de compra, não apenas acabamento. */
+
 .nav {
   background: #0b1022;
   color: #f7f1e3;
@@ -461,7 +460,7 @@ html[data-theme="dark"] #foot { border-color:rgba(176,197,240,.16); }
 }
 
 
-/* Fit completo das embalagens: moldura mais alta, imagem inteira e centralizada. */
+
 main#menu .row { grid-template-rows:240px auto auto; }
 main#menu .tile { display:grid;place-items:center;height:240px;overflow:hidden; }
 main#menu .tile img { display:block;width:auto;height:240px;max-width:100%;object-fit:contain!important;object-position:center center;padding:0;background:transparent;mix-blend-mode:multiply; }

@@ -1,4 +1,4 @@
-/* Bar On-line do Cruzeiro — painel redesenhado. Apenas apresentação; handlers permanecem em admin.html. */
+
 :root {
   --blue:#2d6bff;--blue-soft:#a9c2ff;--amber:#ffb020;--panel:#131d35;--panel2:#182644;
   --line:rgba(172,194,239,.15);--muted:#a7b3c8;--foam:#f7f1e3;--bg:#0b1022;
@@ -145,7 +145,7 @@ input:focus,select:focus { outline:2px solid rgba(45,107,255,.6); }
 }
 
 
-/* V2 visual: o acesso administrativo passa a abrir como uma capa de operação, não um formulário isolado. */
+
 #app:has(.login-brand) { display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;min-height:min(720px,calc(100vh - 170px));place-items:center; }
 .login-box:has(.login-brand) { width:min(1040px,100%);max-width:none;min-height:540px;grid-template-columns:1.1fr .9fr;gap:0;padding:0;overflow:hidden;border:1px solid rgba(169,194,255,.16);border-radius:22px;background:#111a31;box-shadow:0 32px 100px rgba(0,0,0,.28); }
 .login-brand { position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;padding:clamp(34px,6vw,76px);background:linear-gradient(148deg,#1c55cc 0%,#14347e 52%,#0b1022 100%);color:#f7f1e3; }

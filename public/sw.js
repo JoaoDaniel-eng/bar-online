@@ -1,5 +1,14 @@
-const V = 'bdc-__BUILD__'; 
-const FILES = ['/', '/manifest.webmanifest', '/icons/logo.jpg', '/icons/icon-192.png'];
+const V = 'bdc-__BUILD__';
+const FILES = [
+  '/',
+  '/manifest.webmanifest',
+  '/icons/logo.jpg',
+  '/icons/icon-192.png',
+  '/icons/hero-bebida.webp',
+  '/css/store.css',
+  '/css/store-redesign.css',
+  '/js/store.js'
+];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES))); });
 self.addEventListener('message', e => { if (e.data === 'SKIP_WAITING') self.skipWaiting(); });
